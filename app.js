@@ -4,7 +4,7 @@ const screen=document.querySelector("#screen"),modal=document.querySelector("#mo
 const choices=["전혀 그렇지 않다","그렇지 않은 편이다","보통이다","그런 편이다","매우 그렇다"];
 let a=Array(10).fill(0),step=-1,current=null,toastTimer,own=null,other=null,choosingOwn=false;
 const sprite=(id,extra="")=>`<span class="sprite ${extra}" role="img" aria-label="${types[id].name} 캐릭터" style="--sx:${id%4*100/3}%;--sy:${Math.floor(id/4)*100/3}%"></span>`;
-function begin(){clearPair();a=Array(10).fill(0);current=null;step=0;go()}
+function begin(){window.MalangStats?.record("attachment");clearPair();a=Array(10).fill(0);current=null;step=0;go()}
 function openTestIntro(){clearPair();a=Array(10).fill(0);current=null;step=-2;go()}
 function finishAnswer(){step=10;go()}
 function clearPair(){const u=new URL(location.href);if(u.searchParams.has("pair")){u.searchParams.delete("pair");u.searchParams.delete("v");history.replaceState(null,"",u)}}
@@ -53,9 +53,9 @@ screen.innerHTML=`<div class="platform-home">
 </div><div class="promo-controls"><button type="button" class="promo-prev" aria-label="이전 배너">‹</button><div class="promo-dots"><button type="button" data-dot="0" class="active" aria-label="1" aria-pressed="true"></button><button type="button" data-dot="1" aria-label="2" aria-pressed="false"></button><button type="button" data-dot="2" aria-label="3" aria-pressed="false"></button></div><button type="button" class="promo-next" aria-label="다음 배너">›</button></div>
 </section>
 <section class="catalog" aria-labelledby="catalog-heading"><div class="catalog-heading"><h2 id="catalog-heading">심리 테스트</h2></div><div class="catalog-grid">
-<button class="content-card" id="catalog-start"><div class="content-thumb cover-thumb"><img src="attachment-world-cover.webp" alt="16가지 애착 캐릭터가 함께 어우러진 픽셀 마을" width="1536" height="1024"></div><div class="content-info"><div class="content-category">심리 테스트</div><h3>나의 연애 애착 유형</h3><p>16가지 연애 캐릭터 중 나는 누구일까?</p><span class="content-meta">10문항 · 약 1분</span></div></button><a class="content-card" id="language-start" href="language.html"><div class="content-thumb cover-thumb"><img src="comic-cover.webp" alt="따뜻한 겨울 거리에서 서로를 바라보는 연인, 만화풍 사랑의 언어 테스트" width="1536" height="1024"></div><div class="content-info"><div class="content-category">연애 · 관계</div><h3>사랑의 언어 테스트</h3><p>나에게 사랑이 전해지는 방식은?</p><span class="content-meta">20문항 · 약 3분</span></div></a>
+<button class="content-card" id="catalog-start"><div class="content-thumb cover-thumb"><img src="attachment-world-portrait.webp" alt="16가지 애착 캐릭터가 함께 어우러진 픽셀 마을" width="1024" height="1536"></div><div class="content-info"><h3>나의 연애 애착 유형</h3><span class="participation-count count-unavailable" data-test-count="attachment">참여자 집계 준비 중</span></div></button><a class="content-card" id="language-start" href="language.html"><div class="content-thumb cover-thumb"><img src="comic-cover-portrait.webp" alt="따뜻한 겨울 거리에서 서로를 바라보는 연인, 만화풍 사랑의 언어 테스트" width="1024" height="1536"></div><div class="content-info"><h3>사랑의 언어 테스트</h3><span class="participation-count count-unavailable" data-test-count="language">참여자 집계 준비 중</span></div></a>
 
-<a class="content-card" id="spark-link" href="spark.html"><div class="content-thumb cover-thumb spark-thumb"><img src="spark-drama-cover.webp" alt="도시의 봄날 저녁 카페에서 서로 바라보는 웹툰 속 연인" width="1024" height="1536"></div><div class="content-info"><div class="content-category">연애 · 심리 테스트</div><h3>나의 설렘 스킬</h3><p>어떤 매력으로 상대의 마음에 다가갈까?</p><span class="content-meta">약 2분</span></div></a>
+<a class="content-card" id="spark-link" href="spark.html"><div class="content-thumb cover-thumb spark-thumb"><img src="spark-drama-cover.webp" alt="도시의 봄날 저녁 카페에서 서로 바라보는 웹툰 속 연인" width="1024" height="1536"></div><div class="content-info"><h3>나의 설렘 스킬</h3><span class="participation-count count-unavailable" data-test-count="spark">참여자 집계 준비 중</span></div></a>
 </div></section><p class="platform-note">${note}</p></div>`;
 
 document.querySelector("#home-feature").onclick=e=>{e?.preventDefault();openTestIntro()};document.querySelector("#catalog-start").onclick=openTestIntro;setupPromo()

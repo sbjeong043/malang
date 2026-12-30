@@ -8,7 +8,7 @@ function coverMotion(){return '<div class="cover-particles spark-particles" aria
 function go(){render();window.scrollTo({top:0,behavior:"instant"})}
 function clearShare(){const u=new URL(location.href);u.searchParams.delete("r");history.replaceState(null,"",u)}
 function intro(){clearShare();answers=Array(12).fill(null);result=null;page=-1;go()}
-function start(){clearShare();answers=Array(12).fill(null);result=null;page=0;go()}
+function start(){window.MalangStats?.record("spark");clearShare();answers=Array(12).fill(null);result=null;page=0;go()}
 function showInfo(){modalBody.innerHTML=`<h2>나의 설렘 스킬</h2><p>다가가는 방식, 애정 표현 방식, 함께할 순간을 준비하는 방식이라는 세 가지 경향을 비교해요. 각 경향은 네 문항으로 구성되며 동점일 땐 해당 경향의 첫 문항을 우선해요. 능력이나 우열을 평가하지 않아요.</p><p class="note">${disclaimer}</p>`;modal.showModal()}
 function render(){
 if(page===-1){screen.innerHTML=`<div class="full-comic-cover spark-cover"><picture class="full-comic-art"><img src="spark-drama-cover.webp" alt="봄날 저녁 루프탑 카페에서 서로 시선을 마주하는 두 연인"></picture>${coverMotion()}<a class="back intro-back" href="./#catalog-heading">‹ 심리 테스트 목록</a><div class="full-comic-copy"><div class="eyebrow">FIRST SPARK</div><h1>나의 설렘 스킬</h1><p>두근거리는 순간, 나는 어떤 매력으로<br>마음을 전하고 있을까?</p><div class="meta"><span class="chip">약 2분</span></div><button class="primary" id="spark-start">설렘 시작하기</button><p class="note">${disclaimer}</p></div></div>`;document.querySelector("#spark-start").onclick=start;preloadNext(-1);return}

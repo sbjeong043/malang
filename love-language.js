@@ -10,7 +10,7 @@ function preloadNext(n){if(typeof Image!=="undefined"&&n<19){const i=new Image()
 function go(){render();window.scrollTo({top:0,behavior:"instant"})}
 function clearShare(){const url=new URL(location.href);url.searchParams.delete("scores");history.replaceState(null,"",url)}
 function intro(){clearShare();answers=Array(20).fill(null);result=null;page=-1;go()}
-function begin(){clearShare();answers=Array(20).fill(null);result=null;page=0;go()}
+function begin(){window.MalangStats?.record("language");clearShare();answers=Array(20).fill(null);result=null;page=0;go()}
 function showInfo(){modalBody.innerHTML=`<h2>사랑의 언어 테스트</h2><p>긍정의 말, 함께하는 시간, 선물, 봉사, 스킨십 중 자신에게 더 마음이 닿는 표현을 찾아요. 20문항 모두 두 표현 중 하나를 선택하며, 각 표현은 똑같이 8번씩 제시됩니다. 선택할 때마다 해당 유형에 1점이 더해지고, 가장 높은 점수가 나의 선호 표현이에요. 동점은 공동 1위로 표시합니다.</p><p class="note">${disclaimer}</p>`;modal.showModal()}
 function render(){
 if(page===-1){screen.innerHTML=`<div class="full-comic-cover language-panel comic-intro"><picture class="full-comic-art"><img src="comic-cover-portrait.webp" alt="겨울 거리의 카페 앞에서 따뜻하게 마주 보는 두 연인" width="1024" height="1536"></picture>${coverMotion("snow")}<a class="back intro-back" href="./#catalog-heading">‹ 심리 테스트 목록</a><div class="full-comic-copy"><div class="eyebrow">LOVE LANGUAGE</div><h1>우리의 작은 순간,<br>나의 사랑의 언어</h1><p>두 사람의 일상 속 작은 순간들.<br>마음이 더 움직이는 행동을 골라 보세요.</p><div class="meta"><span class="chip">약 3분</span></div><button class="primary" id="lang-start">이야기 시작하기</button><p class="note">${disclaimer}</p></div></div>`;document.querySelector("#lang-start").onclick=begin;preloadNext(-1);return}
