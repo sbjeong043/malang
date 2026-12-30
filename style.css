@@ -342,3 +342,68 @@ a.content-card,a.language-brand,.site-nav a,.language-panel a{text-decoration:no
 .spark-particles i{background:#fbe4e7;color:#fce9f0;box-shadow:0 0 10px #f8d9f5}
 .spark-question h1{letter-spacing:-.035em}
 .spark-chapter{background:#3c2745ad;color:#fff;border:1px solid #ffffff4d}
+
+/* Malang identity, accessible language control, and related tests */
+.brand-symbol{position:relative;display:block;width:34px;height:34px;flex:0 0 34px;overflow:hidden}
+.brand-symbol img{position:absolute;width:56px;height:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-53%)}
+.brand,.locale-switch select,button{font-family:inherit}
+.locale-switch{display:flex;align-items:center;gap:5px;border:1px solid #e9e9ef;border-radius:9px;padding:5px 8px;background:#fff;color:#454550;font-size:14px;flex-shrink:0}
+.locale-switch select{background:transparent;color:inherit;border:0;max-width:112px;font-size:13px;padding:3px;cursor:pointer}
+.locale-switch:focus-within{outline:2px solid #9988de;outline-offset:2px}
+.related-tests{max-width:560px;width:calc(100% - 32px);margin:30px auto 10px;padding:24px 0 8px;border-top:1px solid #ebebf0}
+.related-tests h2{font-size:20px;color:#25252e;margin-bottom:16px}
+.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.related-card{display:block;overflow:hidden;border:1px solid #e8e8ed;border-radius:12px;text-decoration:none;color:#24242c;background:white;transition:transform .16s,border-color .16s}
+.related-card:hover{transform:translateY(-2px);border-color:#ff6478}
+.related-card img{width:100%;display:block;aspect-ratio:1.45;object-fit:cover;object-position:center 40%}
+.related-card>div{padding:12px}
+.related-card h3{margin:0;font-size:15px;font-weight:750;line-height:1.35;word-break:keep-all}
+.related-card p{font-size:12px;color:#71717e;margin:5px 0 0;line-height:1.45;word-break:keep-all}
+#screen:has(.platform-home)~.related-tests,#screen:has(.options)~.related-tests{display:none}
+@media(max-width:375px){.brand-symbol{width:29px;height:29px;flex-basis:29px}.brand-symbol img{width:48px}.locale-switch{padding:3px 5px}.related-tests{width:calc(100% - 24px)}}
+
+/* Full-width editorial carousel; distinct visual palettes */
+.promo-carousel{position:relative;margin:24px 0 34px}
+.promo-track{border-radius:17px;overflow:hidden}
+.promo-slide{isolation:isolate;position:relative;min-height:320px;background:#39304c}
+.promo-slide[hidden]{display:none!important}
+.promo-hit{position:relative;display:flex;align-items:center;min-height:320px;text-decoration:none;color:white;overflow:hidden}
+.promo-art{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.promo-attachment .promo-art{background-image:url("attachment-world-cover.webp")}
+.promo-language .promo-art{background-image:url("comic-cover.webp")}
+.promo-spark .promo-art{background-image:url("spark-drama-cover.webp");background-position:center 32%}
+.promo-attachment .promo-hit{background:linear-gradient(90deg,#39225de8 1%,#473272c0 31%,#51417b28 75%,transparent)}
+.promo-language .promo-hit{background:linear-gradient(90deg,#122c56f0 1%,#164778ba 31%,#2c6ca03d 75%,transparent)}
+.promo-spark .promo-hit{background:linear-gradient(90deg,#101016f5 1%,#10111bd9 31%,#16182234 75%,transparent)}
+.promo-copy{position:relative;padding:32px 5%;max-width:60%;z-index:1}
+.promo-copy>span{font-size:14px;font-weight:650;color:#fff}
+.promo-copy h2{font-size:clamp(27px,4.5vw,47px);line-height:1.16;margin:12px 0 10px;letter-spacing:-.045em;color:#fff;word-break:keep-all}
+.promo-copy p{color:#fff;margin:0 0 18px;font-size:15px;line-height:1.45}
+.promo-copy b{display:inline-flex;align-items:center;gap:12px;border-radius:8px;background:#fff;color:#25232e;padding:11px 16px;font-size:14px}
+.promo-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.promo-controls>button{border:0;background:white;color:#50505d;font-size:22px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.promo-dots{display:flex;align-items:center;gap:8px}
+.promo-dots button{appearance:none;width:8px;height:8px;border:0;padding:0;border-radius:10px;background:#d5d5de;cursor:pointer}
+.promo-dots button.active{background:#363540;width:21px}
+.promo-carousel+.catalog{margin-top:28px}
+@media(max-width:680px){.promo-carousel{margin:16px 0 23px}.promo-slide,.promo-hit{min-height:250px}.promo-copy{max-width:75%;padding:22px}.promo-copy h2{font-size:clamp(25px,6.5vw,35px)}.promo-copy p{font-size:13px}.promo-copy b{font-size:12px;padding:9px 12px}.promo-copy>span{font-size:12px}}
+@media(max-width:380px){.promo-slide,.promo-hit{min-height:230px}.promo-copy{max-width:80%;padding:17px}}
+/* Blue love-language UI, charcoal First Spark UI */
+.language-panel:not(.full-comic-cover){--type:#3679ad;--tint:#e8f4ff}
+.language-panel .track{background:#e5eff6}.language-panel .fill{background:#4389c9}.language-panel .progress-label{color:#306ba5}
+.language-panel .language-choice{border-color:#dce8f3;background:#f8fbff}.language-panel .language-choice .num{background:#e3effb;color:#336da2}.language-panel .language-choice.selected,.language-panel .language-choice:hover{border-color:#6f9fcb;background:#e7f1fb}
+.spark-panel:not(.full-comic-cover){--type:#252633;--tint:#ebedf0}
+.spark-panel .track{background:#eceef1}.spark-panel .fill{background:#292b36}.spark-panel .progress-label{color:#343743}
+.spark-panel .spark-choice{border-color:#e1e2e8;background:#f9f9fa}.spark-panel .spark-choice .num{background:#e5e6eb;color:#343643}.spark-panel .spark-choice.selected,.spark-panel .spark-choice:hover{background:#e9e9ee;border-color:#6c6f7b}
+.spark-scene{width:calc(100% + 40px);margin:16px -20px 22px;border-radius:0;aspect-ratio:auto}
+.spark-situation{width:100%;aspect-ratio:3/2}
+@media(max-width:560px){#screen:has(.spark-panel):not(:has(.full-comic-cover))>.spark-panel{padding-left:16px;padding-right:16px}.spark-scene{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}}
+/* Three bespoke promotional artworks, separate from quiz covers. */
+.promo-slide .promo-art{background-image:url("promo-banner-atlas.webp");background-size:100% 300%;background-repeat:no-repeat}
+.promo-attachment .promo-art{background-position:center top}
+.promo-language .promo-art{background-position:center center}
+.promo-spark .promo-art{background-position:center bottom}
+.promo-language .promo-hit{background:linear-gradient(90deg,#123964f5,#174e87d6 29%,#2f78a86b 55%,#367eb220)}
+.promo-spark .promo-hit{background:linear-gradient(90deg,#0b0d12fa,#111218e8 32%,#17182155 65%,#17182110)}
+@media(max-width:680px){.promo-slide .promo-art{background-size:auto 300%;background-position-x:85%}.promo-copy{max-width:70%}.promo-language .promo-hit{background:linear-gradient(90deg,#123964f5,#174e87bb 52%,#367eb220)}.promo-spark .promo-hit{background:linear-gradient(90deg,#0b0d12fa,#111218b8 55%,#17182110)}}
+.locale-notice{padding:9px 12px;background:#f4f5f7;border-radius:8px;text-align:center;color:#555b66}
