@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const ids=["attachment","language","spark"], pending=new Set(),done=new Set();
+const ids=["attachment","language","spark","narcissism"], pending=new Set(),done=new Set();
 let counts=null,visitor=null;
 const fmt=new Intl.NumberFormat("ko-KR");
 function browserId(){if(visitor)return visitor;try{visitor=localStorage.getItem("malang-anonymous-visitor");if(!/^[0-9a-f-]{36}$/i.test(visitor||"")){visitor=crypto.randomUUID();localStorage.setItem("malang-anonymous-visitor",visitor)}}catch{visitor=crypto.randomUUID()}return visitor}

@@ -1,6 +1,6 @@
 // Cloudflare Pages Function. Bind a D1 database as MALANG_STATS in production.
 // No answers, names, email addresses, or IP addresses are saved.
-const TESTS = ["attachment", "language", "spark"];
+const TESTS = ["attachment", "language", "spark", "narcissism"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const headers = {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const json = (data,status=200,extra={}) => new Response(JSON.stringify(data),{status,headers:{...headers,...extra}});
